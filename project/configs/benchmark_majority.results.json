@@ -1,0 +1,47 @@
+{
+  "config_name": "benchmark_majority",
+  "model": "majority_class",
+  "development_range": "2025-01-01 through 2025-06-30",
+  "holdout_used": false,
+  "folds": [
+    {
+      "validation_month": 2,
+      "train_rows": 641,
+      "validation_rows": 592,
+      "roc_auc": 0.5,
+      "brier_score": 0.48986486486486486
+    },
+    {
+      "validation_month": 3,
+      "train_rows": 1233,
+      "validation_rows": 587,
+      "roc_auc": 0.5,
+      "brier_score": 0.444633730834753
+    },
+    {
+      "validation_month": 4,
+      "train_rows": 1820,
+      "validation_rows": 629,
+      "roc_auc": 0.5,
+      "brier_score": 0.4483306836248013
+    },
+    {
+      "validation_month": 5,
+      "train_rows": 2449,
+      "validation_rows": 662,
+      "roc_auc": 0.5,
+      "brier_score": 0.4501510574018127
+    },
+    {
+      "validation_month": 6,
+      "train_rows": 3111,
+      "validation_rows": 639,
+      "roc_auc": 0.5,
+      "brier_score": 0.4507042253521127
+    }
+  ],
+  "roc_auc_mean": 0.5,
+  "roc_auc_std": 0.0,
+  "brier_score_mean": 0.4567369124156689,
+  "brier_score_std": 0.018670697093383763
+}

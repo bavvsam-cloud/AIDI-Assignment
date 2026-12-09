@@ -1,0 +1,26 @@
+{
+  "sale_date": "2025-01-02",
+  "raw_pluto_inputs": {
+    "borough": "QN",
+    "block": 6535,
+    "lot": 31,
+    "zipcode": 11367.0,
+    "bldgclass": "A5",
+    "bldgarea": 1540.0,
+    "numfloors": 2.0,
+    "yearbuilt": 1945.0,
+    "version": "24v2"
+  },
+  "features": {
+    "building_area": 1540.0,
+    "floors": 2.0,
+    "building_class": "A5",
+    "zipcode": 11367.0,
+    "building_age": 80,
+    "no_building_flag": 0
+  },
+  "prediction": {
+    "class": 0,
+    "probability": 0.3409875489809993
+  }
+}

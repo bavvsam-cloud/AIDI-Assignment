@@ -1,0 +1,16 @@
+{
+  "model": "logistic_regression",
+  "model_version": "a4-logistic-regression-v1",
+  "trained_date_range": {
+    "start": "2025-01-01",
+    "end": "2025-06-30"
+  },
+  "scored_date_range": {
+    "start": "2025-07-01",
+    "end": "2025-12-31"
+  },
+  "holdout_rows": 4144,
+  "holdout_scored_once": true,
+  "roc_auc": 0.772339833520389,
+  "brier_score": 0.1951968000525319
+}

@@ -1,0 +1,59 @@
+{
+  "method": "logistic_regression_coefficients",
+  "top_coefficients": [
+    {
+      "feature": "numeric__building_area",
+      "coefficient": 0.9388347700219092
+    },
+    {
+      "feature": "categorical__building_class_A5",
+      "coefficient": -0.9128896316627049
+    },
+    {
+      "feature": "categorical__zipcode_11368.0",
+      "coefficient": -0.5954700709461312
+    },
+    {
+      "feature": "categorical__zipcode_11379.0",
+      "coefficient": 0.5230935828895242
+    },
+    {
+      "feature": "categorical__zipcode_11373.0",
+      "coefficient": -0.44596116338706737
+    },
+    {
+      "feature": "categorical__zipcode_11420.0",
+      "coefficient": 0.43635586479769606
+    },
+    {
+      "feature": "categorical__zipcode_11691.0",
+      "coefficient": -0.40882123942123294
+    },
+    {
+      "feature": "categorical__zipcode_11434.0",
+      "coefficient": 0.4001605312834833
+    },
+    {
+      "feature": "categorical__building_class_A9",
+      "coefficient": -0.3821285374322468
+    },
+    {
+      "feature": "categorical__zipcode_11413.0",
+      "coefficient": 0.37497150917397176
+    }
+  ],
+  "class_share": {
+    "Jan-Jun": 0.5413333333333333,
+    "Jul-Dec": 0.5308880308880309
+  },
+  "split_rows": {
+    "Jan-Jun": 3750,
+    "Jul-Dec": 4144
+  },
+  "psi_or_drift": {
+    "building_area": 0.005873991033157731,
+    "building_age": 0.005771744315698266,
+    "floors": 0.0007196577461750645,
+    "zipcode": 0.06456229086229086
+  }
+}

@@ -1,2 +1,0 @@
-# AIDI-Assignment
-

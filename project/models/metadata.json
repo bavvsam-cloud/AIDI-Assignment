@@ -1,0 +1,23 @@
+{
+  "model_version": "a4-logistic-regression-v1",
+  "model_type": "logistic_regression",
+  "trained_date_range": {
+    "start": "2025-01-01",
+    "end": "2025-06-30"
+  },
+  "training_rows": 3750,
+  "pluto_version": "24v2",
+  "feature_list": [
+    "building_area",
+    "floors",
+    "building_class",
+    "zipcode",
+    "building_age",
+    "no_building_flag"
+  ],
+  "decision_threshold": 0.5,
+  "threshold_used": true,
+  "selected_hyperparameters": {
+    "C": 0.1
+  }
+}

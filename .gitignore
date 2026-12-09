@@ -1,0 +1,10 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+.icm/
+data/
+A3_data/
+/project/data/nyc_pluto_24v2_csv/pluto_24v2.csv
+__pycache__/
+*.pyc

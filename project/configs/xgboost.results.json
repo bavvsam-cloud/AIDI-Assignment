@@ -1,0 +1,58 @@
+{
+  "config_name": "xgboost",
+  "model": "xgboost",
+  "development_range": "2025-01-01 through 2025-06-30",
+  "holdout_used": false,
+  "folds": [
+    {
+      "validation_month": 2,
+      "train_rows": 641,
+      "validation_rows": 592,
+      "roc_auc": 0.7318337519981732,
+      "brier_score": 0.20950274169445038
+    },
+    {
+      "validation_month": 3,
+      "train_rows": 1233,
+      "validation_rows": 587,
+      "roc_auc": 0.7352325882048751,
+      "brier_score": 0.20768879354000092
+    },
+    {
+      "validation_month": 4,
+      "train_rows": 1820,
+      "validation_rows": 629,
+      "roc_auc": 0.7680932818280295,
+      "brier_score": 0.1960238218307495
+    },
+    {
+      "validation_month": 5,
+      "train_rows": 2449,
+      "validation_rows": 662,
+      "roc_auc": 0.7663037465889815,
+      "brier_score": 0.19634756445884705
+    },
+    {
+      "validation_month": 6,
+      "train_rows": 3111,
+      "validation_rows": 639,
+      "roc_auc": 0.7440645773979107,
+      "brier_score": 0.20294709503650665
+    }
+  ],
+  "roc_auc_mean": 0.7491055892035939,
+  "roc_auc_std": 0.0171208747282276,
+  "brier_score_mean": 0.2025020033121109,
+  "brier_score_std": 0.006244101022429879,
+  "tuning": {
+    "method": "random_search",
+    "iterations": 12,
+    "best_parameters": {
+      "model__n_estimators": 300,
+      "model__min_child_weight": 5,
+      "model__max_depth": 2,
+      "model__learning_rate": 0.03
+    },
+    "best_cv_roc_auc": 0.7491055892035939
+  }
+}
