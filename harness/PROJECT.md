@@ -46,7 +46,7 @@ one at a time.
 ## Links
 
 - [Assignment 3 handout](../project/Assignment3.md)
-- [Assignment 4 handout](https://github.com/bipin-a/aidi-1100-2026/blob/main/Assignments/Assignment4.md)
+- [Assignment 4 handout](../project/references/Assignment4.md)
 - [Student answers](../project/A3.md)
 - [Decisions](DECISIONS.md)
 - [Glossary](GLOSSARY.md)
