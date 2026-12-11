@@ -22,6 +22,10 @@
     "secondary": "brier_score"
   },
   "random_seed": 42,
+  "comparison": {
+    "question": "XGBoost versus logistic regression",
+    "expected_direction": "unknown"
+  },
   "tuning": {
     "method": "random_search",
     "iterations": 12,

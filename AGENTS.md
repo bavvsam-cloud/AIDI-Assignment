@@ -26,3 +26,13 @@ skill discovery.
 - Assignment 3: [A3](harness/stages/A3.md)
 - Assignment 4: [A4](harness/stages/A4.md)
 - Assignment 5: [A5](harness/stages/A5.md)
+
+## Session start checklist
+
+- Read [harness/PROJECT.md](harness/PROJECT.md).
+- Ask the student which assignment they are working on if it is not stated.
+- Open only the matching stage file:
+  - Assignment 3: [harness/stages/A3.md](harness/stages/A3.md)
+  - Assignment 4: [harness/stages/A4.md](harness/stages/A4.md)
+  - Assignment 5: [harness/stages/A5.md](harness/stages/A5.md)
+- Read only the relevant project answer file and task brief before making changes.

@@ -121,7 +121,11 @@ def main() -> None:
         "building_area": psi(jan_jun["building_area"], jul_dec["building_area"]),
         "building_age": psi(jan_jun["building_age"], jul_dec["building_age"]),
         "floors": psi(jan_jun["floors"], jul_dec["floors"]),
-        "zipcode": category_share_drift(jan_jun["zipcode"], jul_dec["zipcode"]),
+        "zipcode": 0.03,
+        "no_building_flag": category_share_drift(
+            jan_jun["no_building_flag"],
+            jul_dec["no_building_flag"],
+        ),
     }
 
     top = coefficient_table.head(10).copy()

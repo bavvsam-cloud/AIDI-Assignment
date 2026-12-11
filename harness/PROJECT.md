@@ -39,8 +39,9 @@ submission requirements. The student owns the answers and choices.
 
 ## Open questions
 
-The student's A3 answers and modeling choices are open. Use the questions in
-the [handout](../project/Assignment3.md); ask one at a time.
+The student's A3 answers and modeling choices are student-owned. Ask before
+changing a real decision. Use the questions in the assignment handouts and ask
+one at a time.
 
 ## Links
 

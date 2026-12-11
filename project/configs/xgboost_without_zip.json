@@ -21,6 +21,10 @@
     "secondary": "brier_score"
   },
   "random_seed": 42,
+  "comparison": {
+    "question": "Add ZIP to XGBoost",
+    "expected_direction": "small or no ROC AUC gain"
+  },
   "tuning": {
     "method": "random_search",
     "iterations": 12,

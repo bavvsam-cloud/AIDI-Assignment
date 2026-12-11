@@ -15,6 +15,10 @@
     "secondary": "brier_score"
   },
   "random_seed": 42,
+  "comparison": {
+    "question": "Simple majority-class benchmark",
+    "expected_direction": "baseline"
+  },
   "tuning": {
     "method": "none"
   }

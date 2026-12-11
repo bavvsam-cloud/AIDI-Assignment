@@ -13,6 +13,8 @@ from sklearn.metrics import brier_score_loss, roc_auc_score
 from sklearn.model_selection import ParameterSampler
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, OrdinalEncoder, StandardScaler
+from sklearn.preprocessing import FunctionTransformer
+import numpy as np
 from xgboost import XGBClassifier
 
 
@@ -46,15 +48,20 @@ def build_model(config: dict):
         return DummyClassifier(strategy="most_frequent")
     if model_name == "logistic_regression":
         numeric = ["building_area", "floors", "building_age", "no_building_flag"]
+        numeric = [name for name in numeric if name in config["feature_set"]]
         categorical = ["building_class", "zipcode"]
+        categorical = [name for name in categorical if name in config["feature_set"]]
+        numeric_steps = [
+            ("imputer", SimpleImputer(strategy="median")),
+        ]
+        if config.get("building_area_transform") == "log1p":
+            numeric_steps.append(("log", FunctionTransformer(np.log1p, validate=False)))
+        numeric_steps.append(("scaler", StandardScaler()))
         preprocessing = ColumnTransformer(
             [
                 (
                     "numeric",
-                    Pipeline([
-                        ("imputer", SimpleImputer(strategy="median")),
-                        ("scaler", StandardScaler()),
-                    ]),
+                    Pipeline(numeric_steps),
                     numeric,
                 ),
                 (

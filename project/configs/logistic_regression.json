@@ -22,6 +22,10 @@
     "secondary": "brier_score"
   },
   "random_seed": 42,
+  "comparison": {
+    "question": "Logistic regression baseline",
+    "expected_direction": "beat benchmark"
+  },
   "tuning": {
     "method": "random_search",
     "iterations": 8,

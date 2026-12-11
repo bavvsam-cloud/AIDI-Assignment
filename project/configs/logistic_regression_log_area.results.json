@@ -1,0 +1,55 @@
+{
+  "config_name": "logistic_regression_log_area",
+  "model": "logistic_regression",
+  "development_range": "2025-01-01 through 2025-06-30",
+  "holdout_used": false,
+  "folds": [
+    {
+      "validation_month": 2,
+      "train_rows": 641,
+      "validation_rows": 592,
+      "roc_auc": 0.7433774834437087,
+      "brier_score": 0.20566289128376622
+    },
+    {
+      "validation_month": 3,
+      "train_rows": 1233,
+      "validation_rows": 587,
+      "roc_auc": 0.7395341184213619,
+      "brier_score": 0.20454352441675142
+    },
+    {
+      "validation_month": 4,
+      "train_rows": 1820,
+      "validation_rows": 629,
+      "roc_auc": 0.7698203445950088,
+      "brier_score": 0.19458463993262803
+    },
+    {
+      "validation_month": 5,
+      "train_rows": 2449,
+      "validation_rows": 662,
+      "roc_auc": 0.7745915996754923,
+      "brier_score": 0.19359260520468619
+    },
+    {
+      "validation_month": 6,
+      "train_rows": 3111,
+      "validation_rows": 639,
+      "roc_auc": 0.7441832858499525,
+      "brier_score": 0.20365050892117215
+    }
+  ],
+  "roc_auc_mean": 0.7543013663971049,
+  "roc_auc_std": 0.0165250615453744,
+  "brier_score_mean": 0.2004068339518008,
+  "brier_score_std": 0.005822186672581474,
+  "tuning": {
+    "method": "random_search",
+    "iterations": 8,
+    "best_parameters": {
+      "model__C": 0.1
+    },
+    "best_cv_roc_auc": 0.7543013663971049
+  }
+}
