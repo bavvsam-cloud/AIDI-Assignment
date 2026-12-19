@@ -1,0 +1,2 @@
+bbl,borough,block,lot,zipcode,address,lotarea,bldgarea,numfloors,bldgclass,yearbuilt,appdate,version
+not-a-bbl,QN,9999,1,123,123 BAD STREET,-25,1000,2,A1,1950,not-a-date,24v2

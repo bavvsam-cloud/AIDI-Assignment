@@ -1,0 +1,11 @@
+.git
+.venv
+venv
+**/__pycache__
+**/*.py[cod]
+project/data/2024_queens.xlsx
+project/data/2025_queens.xlsx
+project/data/nyc_pluto_24v2_csv/
+project/data/labelled_2025.csv
+project/data/labelled_2025.report.json
+project/data/A3_data/

@@ -1,0 +1,52 @@
+name: A5 tests and Docker build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: requirements-a5.txt
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements-a5.txt
+
+      - name: Download PLUTO 24v2
+        run: |
+          curl --fail --location --silent --show-error \
+            https://s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/pluto/nyc_pluto_24v2_csv.zip \
+            --output /tmp/pluto_24v2.zip
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          target = Path("project/data/nyc_pluto_24v2_csv/pluto_24v2.csv")
+          target.parent.mkdir(parents=True, exist_ok=True)
+          with ZipFile("/tmp/pluto_24v2.zip") as archive:
+              matches = [
+                  name for name in archive.namelist()
+                  if name.endswith("pluto_24v2.csv")
+              ]
+              if len(matches) != 1:
+                  raise RuntimeError(f"Expected one PLUTO CSV, found {len(matches)}")
+              target.write_bytes(archive.read(matches[0]))
+          PY
+
+      - name: Import clean PLUTO lookup
+        run: python project/import_pluto.py
+
+      - name: Run pytest
+        run: python -m pytest project/test_a5.py -q
+
+      - name: Build Docker image
+        run: docker build -t aidi1100-a5 .

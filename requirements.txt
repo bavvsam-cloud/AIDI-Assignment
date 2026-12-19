@@ -2,5 +2,9 @@ joblib
 numpy
 openpyxl
 pandas
-scikit-learn
+scikit-learn==1.9.1
 xgboost
+fastapi
+uvicorn
+pytest
+httpx2
