@@ -55,6 +55,13 @@ def lookup_lot(address: str, lots: pd.DataFrame = None) -> dict:
     return matches.iloc[0].to_dict()
 
 
+def optional_coordinate(value, minimum: float, maximum: float):
+    coordinate = pd.to_numeric(value, errors="coerce")
+    if pd.isna(coordinate) or not minimum <= coordinate <= maximum:
+        return None
+    return float(coordinate)
+
+
 def predict_lot(address: str, sale_date: date) -> dict:
     lot = lookup_lot(address)
 
@@ -73,4 +80,6 @@ def predict_lot(address: str, sale_date: date) -> dict:
         "pluto_version": metadata["pluto_version"],
         "lot_bbl": str(lot["bbl"]).zfill(10),
         "features": features,
+        "latitude": optional_coordinate(lot.get("latitude"), -90, 90),
+        "longitude": optional_coordinate(lot.get("longitude"), -180, 180),
     }

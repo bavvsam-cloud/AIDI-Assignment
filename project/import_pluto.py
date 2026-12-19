@@ -27,6 +27,8 @@ CLEAN_COLUMNS = [
     "yearbuilt",
     "appdate",
     "version",
+    "latitude",
+    "longitude",
 ]
 
 
@@ -102,8 +104,14 @@ def import_pluto(
         "yearbuilt",
         "appdate",
         "version",
+        "latitude",
+        "longitude",
     ]
     frame = pd.read_csv(input_path, usecols=lambda name: name in columns)
+
+    for column in ("latitude", "longitude"):
+        if column not in frame.columns:
+            frame[column] = pd.NA
 
     frame = frame[frame["borough"].astype(str).str.strip().str.upper().eq("QN")].copy()
     frame["bbl"] = pd.to_numeric(frame["bbl"], errors="coerce")
@@ -116,6 +124,8 @@ def import_pluto(
         lambda value: "" if pd.isna(value) else str(int(value)).zfill(5)
     )
     frame["lotarea"] = pd.to_numeric(frame["lotarea"], errors="coerce")
+    frame["latitude"] = pd.to_numeric(frame["latitude"], errors="coerce")
+    frame["longitude"] = pd.to_numeric(frame["longitude"], errors="coerce")
     frame["appdate"] = frame["appdate"].map(parse_appdate)
 
     bbl_valid = frame["bbl"].str.fullmatch(r"\d{10}", na=False)

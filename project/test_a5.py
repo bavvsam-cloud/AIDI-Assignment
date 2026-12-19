@@ -12,7 +12,27 @@ sys.path.insert(0, str(PROJECT_DIR))
 
 from import_pluto import import_pluto
 from features import build_features
+import main as main_module
 from main import app
+
+
+def test_homepage_and_docs_routes():
+    client = TestClient(app)
+
+    homepage = client.get("/")
+    assert homepage.status_code == 200
+    assert "text/html" in homepage.headers["content-type"]
+    assert 'id="predict-form"' in homepage.text
+    assert 'id="address"' in homepage.text
+    assert 'id="proposed-sale-date"' in homepage.text
+    assert 'fetch("/predict"' in homepage.text
+    assert "leaflet@1.9.4" in homepage.text
+    assert "openstreetmap.org" in homepage.text
+    assert 'className = "gauge-track"' in homepage.text
+
+    docs = client.get("/docs")
+    assert docs.status_code == 200
+    assert "swagger-ui" in docs.text
 
 
 def test_saved_example_features_equal_training_features():
@@ -60,7 +80,36 @@ def test_good_predict_response():
         "model_version": "a4-logistic-regression-v1",
         "pluto_version": "24v2",
         "lot_bbl": "4032020036",
+        "latitude": 40.7183398,
+        "longitude": -73.851449,
     }
+
+
+def test_predict_returns_null_when_lot_coordinates_are_missing(monkeypatch):
+    monkeypatch.setattr(
+        main_module,
+        "predict_lot",
+        lambda address, sale_date: {
+            "probability": 0.5,
+            "class": 0,
+            "model_version": "a4-logistic-regression-v1",
+            "pluto_version": "24v2",
+            "lot_bbl": "4032020036",
+            "latitude": None,
+            "longitude": None,
+        },
+    )
+    response = TestClient(app).post(
+        "/predict",
+        json={
+            "address": "98-03 69 AVENUE",
+            "proposed_sale_date": "2025-01-02",
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.json()["latitude"] is None
+    assert response.json()["longitude"] is None
 
 
 def test_predict_address_not_found():
